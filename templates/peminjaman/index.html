@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Data Peminjaman{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold">Data Peminjaman Buku</h2>
+        <p class="text-muted">Kelola data transaksi peminjaman buku.</p>
+    </div>
+
+    <a href="{{ url_for('peminjaman.tambah') }}" class="btn btn-primary">
+        + Tambah Peminjaman
+    </a>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+
+        <form method="GET" action="{{ url_for('peminjaman.index') }}" class="d-flex gap-2 align-items-center">
+
+            <label class="fw-semibold">Filter Status:</label>
+
+            <select name="status" class="form-select" style="max-width: 200px;">
+                <option value="">Semua Status</option>
+                <option value="dipinjam" {% if status=='dipinjam' %}selected{% endif %}>
+                    Dipinjam
+                </option>
+                <option value="kembali" {% if status=='kembali' %}selected{% endif %}>
+                    Kembali
+                </option>
+            </select>
+
+            <button type="submit" class="btn btn-outline-primary">
+                Filter
+            </button>
+        </form>
+
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            {% if daftar %}
+            <table class="table table-hover table-bordered align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        <th>ID Pinjam</th>
+                        <th>Nama Anggota</th>
+                        <th>Judul Buku</th>
+                        <th>Tanggal Pinjam</th>
+                        <th>Tanggal Kembali</th>
+                        <th>Status</th>
+                        <th>Hari Terlambat</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for baris in daftar %}
+                    <tr>
+                        <td>{{ baris.id_pinjam }}</td>
+                        <td>{{ baris.nama }}</td>
+                        <td>{{ baris.judul }}</td>
+                        <td>{{ baris.tgl_pinjam }}</td>
+                        <td>{{ baris.tgl_kembali or '-' }}</td>
+                        <td>
+                            {% if baris.status == 'dipinjam' %}
+                            <span class="badge bg-warning text-dark">Dipinjam</span>
+                            {% else %}
+                            <span class="badge bg-success">Kembali</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ baris.hari_terlambat }}</td>
+
+                        <td>
+                            {% if baris.status == 'dipinjam' %}
+                            <form action="{{ url_for('peminjaman.kembalikan', id_pinjam=baris.id_pinjam) }}"
+                                method="POST" onsubmit="return confirm('Konfirmasi pengembalian buku?');">
+                                <button type="submit" class="btn btn-success btn-sm mb-1">
+                                    Kembalikan
+                                </button>
+                            </form>
+                            {% endif %}
+
+                            <form action="{{ url_for('peminjaman.hapus', id_pinjam=baris.id_pinjam) }}" method="POST"
+                                onsubmit="return confirm('Yakin ingin menghapus data peminjaman?');">
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Hapus
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% else %}
+            <div class="text-center text-muted py-4">
+                Belum ada data peminjaman.
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

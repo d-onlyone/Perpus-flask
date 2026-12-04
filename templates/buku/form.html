@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ judul_halaman }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">{{ judul_halaman }}</h4>
+            </div>
+
+            <div class="card-body">
+                {% include '_errors.html' %}
+
+                <form method="POST">
+
+                    <div class="mb-3">
+                        <label class="form-label">ID Buku</label>
+                        <input type="text" name="id_buku" class="form-control" maxlength="4"
+                            value="{{ data.id_buku if data else '' }}" {% if data %}readonly{% endif %} required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Judul Buku</label>
+                        <input type="text" name="judul" class="form-control" maxlength="100"
+                            value="{{ data.judul if data else '' }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Pengarang</label>
+                        <input type="text" name="pengarang" class="form-control" maxlength="50"
+                            value="{{ data.pengarang if data else '' }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Penerbit</label>
+                        <input type="text" name="penerbit" class="form-control" maxlength="50"
+                            value="{{ data.penerbit if data else '' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tahun Terbit</label>
+                        <input type="number" name="tahun_terbit" class="form-control" min="1900" max="2100"
+                            value="{{ data.tahun_terbit if data else '' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Stok</label>
+                        <input type="number" name="stok" class="form-control" min="0"
+                            value="{{ data.stok if data else 0 }}" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Simpan
+                    </button>
+
+                    <a href="{{ url_for('buku.index') }}" class="btn btn-secondary">
+                        Batal
+                    </a>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

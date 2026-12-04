@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Menu Utama - Perpustakaan{% endblock %}
+
+{% block content %}
+
+<div class="p-4 p-md-5 mb-4 bg-primary text-white rounded-4 shadow">
+    <h1 class="fw-bold">Selamat Datang!</h1>
+    <p class="mb-0 fs-5">
+        Sistem Informasi Perpustakaan
+    </p>
+    <p class="mt-2 mb-0">
+        Kelola data buku dan transaksi peminjaman dengan mudah.
+    </p>
+</div>
+
+<div class="mb-4">
+    <h3 class="fw-bold">Menu Utama</h3>
+    <p class="text-muted">Pilih menu yang ingin kamu akses.</p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <div class="mb-3">
+                    <span class="badge bg-primary fs-6">01</span>
+                </div>
+
+                <h4 class="fw-bold">Data Buku</h4>
+
+                <p class="text-muted">
+                    Kelola koleksi buku, tambah data buku,
+                    edit informasi, dan hapus data buku.
+                </p>
+
+                <a href="{{ url_for('buku.index') }}" class="btn btn-primary">
+                    Buka Data Buku →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <div class="mb-3">
+                    <span class="badge bg-success fs-6">02</span>
+                </div>
+
+                <h4 class="fw-bold">Data Peminjaman</h4>
+
+                <p class="text-muted">
+                    Kelola transaksi peminjaman, pengembalian,
+                    dan pantau status peminjaman buku.
+                </p>
+
+                <a href="{{ url_for('peminjaman.index') }}" class="btn btn-success">
+                    Buka Data Peminjaman →
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="text-center text-muted mt-5 mb-3">
+    <small>Sistem Informasi Perpustakaan | Praktikum Basis Data</small>
+</div>
+
+{% endblock %}

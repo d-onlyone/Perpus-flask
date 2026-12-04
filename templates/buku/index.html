@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Data Buku{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Data Buku</h3>
+    <a href="{{ url_for('buku.tambah') }}" class="btn btn-success">
+        + Tambah Buku
+    </a>
+</div>
+
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="q" class="form-control" placeholder="Cari judul / pengarang..." value="{{ q }}">
+        <button class="btn btn-outline-secondary">Cari</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Judul</th>
+                <th>Pengarang</th>
+                <th>Penerbit</th>
+                <th>Tahun</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for b in buku %}
+            <tr>
+                <td>{{ b.id_buku }}</td>
+                <td>{{ b.judul }}</td>
+                <td>{{ b.pengarang }}</td>
+                <td>{{ b.penerbit or '-' }}</td>
+                <td>{{ b.tahun_terbit or '-' }}</td>
+                <td>{{ b.stok }}</td>
+
+                <td>
+                    <a href="{{ url_for('buku.edit', id_buku=b.id_buku) }}" class="btn btn-sm btn-warning">
+                        Edit
+                    </a>
+
+                    <form action="{{ url_for('buku.hapus', id_buku=b.id_buku) }}" method="post" class="d-inline"
+                        onsubmit="return confirm('Hapus buku ini?')">
+                        <button class="btn btn-sm btn-danger">
+                            Hapus
+                        </button>
+                    </form>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="7" class="text-center">
+                    Data tidak ditemukan
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
